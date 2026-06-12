@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para o Amor da Minha Vida ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+}
+
+.container{
+    text-align:center;
+    z-index:10;
+    padding:30px;
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(10px);
+    border-radius:25px;
+    box-shadow:0 0 30px rgba(0,0,0,.2);
+    max-width:700px;
+}
+
+h1{
+    font-size:3rem;
+    margin-bottom:15px;
+    animation: pulse 2s infinite;
+}
+
+p{
+    font-size:1.2rem;
+    margin-bottom:20px;
+}
+
+button{
+    padding:15px 30px;
+    border:none;
+    border-radius:50px;
+    background:white;
+    color:#ff4f81;
+    font-size:18px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+.mensagem{
+    margin-top:20px;
+    font-size:1.3rem;
+    display:none;
+    animation: aparecer 1s forwards;
+}
+
+.contador{
+    margin-top:20px;
+    font-size:1.1rem;
+}
+
+.heart{
+    position:absolute;
+    color:white;
+    font-size:25px;
+    animation: subir linear infinite;
+}
+
+@keyframes subir{
+    from{
+        transform:translateY(100vh);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-100px);
+        opacity:0;
+    }
+}
+
+@keyframes pulse{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.05);}
+    100%{transform:scale(1);}
+}
+
+@keyframes aparecer{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>❤️ Meu Amor ❤️</h1>
+
+    <p>
+        Entre bilhões de pessoas no mundo,
+        você é a minha favorita.
+    </p>
+
+    <button onclick="mostrarMensagem()">
+        Clique Aqui 💌
+    </button>
+
+    <div class="mensagem" id="mensagem">
+        Você ilumina meus dias, faz meu coração sorrir
+        e torna cada momento especial. ❤️✨
+    </div>
+
+    <div class="contador">
+        Juntos há:
+        <div id="tempo"></div>
+    </div>
+</div>
+
+<script>
+function mostrarMensagem(){
+    document.getElementById("mensagem").style.display = "block";
+}
+
+// DATA DO INÍCIO DO RELACIONAMENTO
+const dataInicio = new Date("2025-11-15");
+
+function atualizarTempo(){
+    const agora = new Date();
+
+    const diferenca = agora - dataInicio;
+
+    const dias = Math.floor(diferenca / (1000*60*60*24));
+    const horas = Math.floor((diferenca/(1000*60*60)) % 24);
+    const minutos = Math.floor((diferenca/(1000*60)) % 60);
+    const segundos = Math.floor((diferenca/1000) % 60);
+
+    document.getElementById("tempo").innerHTML =
+    `${dias} dias, ${horas} horas, ${minutos} minutos e ${segundos} segundos ❤️`;
+}
+
+setInterval(atualizarTempo,1000);
+atualizarTempo();
+
+function criarCoracao(){
+    const coracao = document.createElement("div");
+    coracao.classList.add("heart");
+    coracao.innerHTML = "❤️";
+
+    coracao.style.left = Math.random() * window.innerWidth + "px";
+    coracao.style.animationDuration =
+    (Math.random()*4 + 3) + "s";
+
+    document.body.appendChild(coracao);
+
+    setTimeout(()=>{
+        coracao.remove();
+    },7000);
+}
+
+setInterval(criarCoracao,300);
+</script>
+
+</body>
+</html>
